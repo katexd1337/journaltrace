@@ -21,29 +21,35 @@ https://github.com/user-attachments/assets/83e0e86c-bedd-4e4a-bf8a-ccb00720f3e6
 
 ## Overview
 
-JournalTrace is a native Windows digital forensics utility for examining the **NTFS USN Change Journal**. The USN journal records file and directory changes on an NTFS volume — files created, deleted, renamed, extended, overwritten, truncated, with attributes or security descriptors changed, and more.
+**You deleted it. It didn't leave.**
 
-JournalTrace reads the live journal from NTFS volumes, parses `USN_RECORD_V2` / `USN_RECORD_V3` entries, maps change reasons to 13 event types, and lays out the newest 30,000 records as a sortable, searchable and filterable timeline. Each record exposes its time, event type, file name, reason, file reference number, parent reference number, source, USN and attributes.
+Every change on an NTFS volume leaves a mark — files created, renamed, overwritten, truncated, deleted and buried. Windows writes it down in the USN Change Journal. **JournalTrace** reads that ledger and puts it in front of you: what changed, when it changed, where it lived, and every fact the journal kept on the way out.
 
-The interface is defined once in `journaltrace.html` and rendered pixel-for-pixel by a built-in C++ HTML/CSS layout engine and Direct2D/DirectWrite painter. No browser engine, no WebView2 SDK and no WebView2 Runtime are used at build time or run time.
+No cloud. No account. No noise. Just the newest 30,000 journal records in one fast timeline — thirteen event types, nine facts per record, search, sort, filters and a record view that shows you everything. A native Windows utility built for the machine on your desk and the story still sitting on its disk.
 
-The goal is simple: turn raw NTFS change journal records into readable, structured and verifiable evidence.
+Every action leaves evidence. Every file leaves a receipt. The past is still on disk — JournalTrace is how you read it.
 
 ## Features
 
-- Live NTFS USN Change Journal reading (`FSCTL_QUERY_USN_JOURNAL` / `FSCTL_READ_USN_JOURNAL`)
-- `USN_RECORD_V2` / `USN_RECORD_V3` parsing: USN, timestamp, reason flags, source info, file and parent reference numbers, file name
-- 13 event-type filters with live counts and All / None actions
-- Stat cards: records, created, deleted, renamed and journal creation date
-- Search by file name with caret, selection and `Ctrl+F` focus / select-all
-- Natural case-insensitive sorting on every column
-- Virtualized table with a row pool for the newest 30,000 records
-- Nine-field record details modal (Time, Event, File name, Reason, File reference, Parent reference, Source, USN, Attributes)
-- Background worker-thread scan, Refresh rescan, Refresh toast, empty state and footer status line
-- Own C++ HTML/CSS/Direct2D UI runtime — no browser engine, no WebView2
-- Standalone HTML preview with a deterministic 500-record sample dataset
-- Reduced-motion support in both the preview and the native host
-- Lightweight native Windows executable; no internet connection or runtime install required
+- **Nothing stays hidden.** Every creation, deletion, rename, overwrite, truncation, and attribute or security change the journal recorded, collected into one timeline.
+- **Thirteen ways to read a change.** Tick event types on and off with live counts — Created, Deleted, Renamed from, Renamed to, Data overwritten, Data extended, Data truncated, Stream changed, Info changed, Security changed, Hard link changed, Reparse changed, Other. One click to isolate a trail, one click to bring it all back.
+- **Numbers before noise.** Stat cards put the totals on the table — records, created, deleted, renamed, and the day the journal was born.
+- **Find the name, not the needle.** Type a file name into the search bar and watch the list strip itself down to the matches. `Ctrl+F` jumps straight into the bar and selects what's already there.
+- **Sort it like you mean it.** Click any column for a natural, case-insensitive order — names sort the way a human reads them, not the way a machine spits them out.
+- **Deep journal, zero drag.** The table handles the newest 30,000 records without breaking a sweat — scroll to the bottom, it keeps up.
+- **Open the row. Get all nine facts.** Time, event, file name, reason, file reference, parent reference, source, USN, attributes — every field the journal holds, in one record view. Nothing hidden, nothing guessed.
+- **Refresh, don't reset.** Run the scan again after new activity without losing the filters you set. The timeline updates; your view stays where you left it.
+- **Deleted doesn't mean gone.** Isolate Deleted and the files someone thought were buried are still there — full path, full timestamp, still on record.
+- **Runs on your machine. Only your machine.** A standalone Windows executable. No browser, no runtime download, no account, no network call. Evidence never leaves the box.
+- **Reads the journal. Never touches it.** Read-only from first click to last — no edits, no trims, no cleared records, no cleanup.
+- **Easy on the eyes, quiet on the system.** Respects Windows' reduced-motion preference and stays light while it works.
+
+### How to use it
+
+1. Launch **JournalTrace** as administrator on the Windows machine you're examining. It reads the NTFS volume journals and fills the timeline.
+2. Narrow the field: tick event types on or off, type a file name into the search bar, click a column to sort.
+3. Open any row for the full nine-field record.
+4. Hit **Refresh** after new activity and watch the journal update in place — filters intact.
 
 ## Screenshots
 
